@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>咒語庫 — Prompt Library</title>
+<style>
+  :root {
+    --bg: #f5ebdc;
+    --card: #fffaf2;
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --gold: #c9a96e;
+    --blue: #4a5f7a;
+    --code-bg: #fdf6ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1913;
+      --card: #262119;
+      --ink: #ece4d8;
+      --muted: #9d9384;
+      --gold: #c9a96e;
+      --blue: #9db4d0;
+      --code-bg: #1f1b15;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC",
+                 "Microsoft JhengHei", Roboto, sans-serif;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 0; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 8px; }
+  #search {
+    flex: 1 1 240px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+  }
+  #search:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .chip {
+    font: inherit;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--gold); color: #1a1a1a; }
+
+  .count { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(201,169,110,0.45);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+  }
+  .card h2 { font-size: 19px; margin: 0 0 4px; }
+  .card .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .card .sub a { color: var(--blue); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .tag {
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(201,169,110,0.22);
+    color: var(--muted);
+  }
+  pre.prompt {
+    background: var(--code-bg);
+    border: 1px dashed var(--gold);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 0 0 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", "PingFang TC", Menlo, monospace;
+    font-size: 13.5px;
+    line-height: 1.65;
+    max-height: 320px;
+    overflow: auto;
+  }
+  .actions { display: flex; gap: 10px; align-items: center; }
+  .copy {
+    font: inherit;
+    font-size: 14px;
+    padding: 7px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: #1a1a1a;
+    cursor: pointer;
+  }
+  .copy.done { background: transparent; color: var(--ink); }
+  .notes { margin: 14px 0 0; padding-left: 20px; font-size: 14px; color: var(--muted); }
+  .notes li { margin-bottom: 4px; }
+  .empty { color: var(--muted); padding: 30px 0; }
+  footer { margin-top: 48px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--blue); }
+</style>
+</head>
+<body>
+
+<h1>咒語庫</h1>
+<p class="meta">收藏好用的 AI 提示詞（Prompt）。點「複製咒語」即可直接貼到 ChatGPT。</p>
+
+<div class="toolbar">
+  <input id="search" type="search" placeholder="搜尋咒語標題、標籤或內容…" autocomplete="off">
+</div>
+<div class="chips" id="chips"></div>
+<p class="count" id="count"></p>
+
+<div id="list"></div>
+
+<footer>
+  想新增咒語？編輯 <code>prompts.html</code> 裡的 <code>PROMPTS</code> 陣列，加一個物件即可。
+  <br>另見 <a href="index.html">Pilot 隱私政策</a>。
+</footer>
+
+<script>
+const PROMPTS = [
+  {
+    id: "rubber-stamp-travel-poster",
+    title: "橡皮章旅行田野筆記海報",
+    category: "圖像生成",
+    summary: "把一趟旅程變成一張橡皮章 × 田野筆記風格的海報：手帳排版、印章戳記、票根拼貼、手寫註記。",
+    source: {
+      label: "mobileai.net",
+      url: "https://mobileai.net/2026/08/29/chatgpt-prompt-rubber-stamp-travel-field-notes-poster/"
+    },
+    tags: ["ChatGPT", "圖像生成", "旅行", "海報", "手帳"],
+    prompt: [
+      "請幫我生成一張直式海報（2:3），主題是「{城市／地點}」的旅行田野筆記。",
+      "",
+      "整體風格：",
+      "- 手工橡皮章（rubber stamp）質感，油墨略微不均、邊緣有自然缺口與飛白",
+      "- 像一頁攤開的田野筆記／旅行手帳：米黃色微紋理紙張、淡淡的方格或橫線底紋",
+      "- 配色限制在 3 色以內：深墨黑 + 磚紅（印泥色）+ 一個地點代表色",
+      "- 拼貼感排版：印章圖案、票根、貼紙、紙膠帶、迴紋針錯落擺放，帶輕微陰影與翻角",
+      "",
+      "版面內容：",
+      "1. 上方：手刻字風格的大標題「{城市／地點}」，下方小字副標「{日期範圍}」",
+      "2. 中央：3～5 個代表性地標／物件的橡皮章圖案（{景點1}、{景點2}、{景點3}），",
+      "   線條簡化成單色版畫，保留刻刀的粗細變化",
+      "3. 邊角：像護照戳章的圓形／方形日期印記，含經緯度或天氣符號",
+      "4. 空白處：幾行手寫體的田野筆記短句（{一句話心得}），字級小、排列自然不刻意",
+      "5. 底部：一條細細的行程線，用虛線與小圓點串起地名",
+      "",
+      "細節要求：",
+      "- 所有文字必須清晰可讀、拼寫正確，不要出現亂碼或假字",
+      "- 不要有現代 UI 元素、不要漸層、不要 3D 光澤、不要相片寫實",
+      "- 留白要足夠，整體乾淨，像可以直接印出來裱框",
+      "",
+      "請直接輸出圖片。"
+    ].join("\n"),
+    notes: [
+      "把 {城市／地點}、{日期範圍}、{景點1~3}、{一句話心得} 換成你自己的旅程資料。",
+      "想要更密集的拼貼感，把「留白要足夠」改成「元素緊密排列、幾乎填滿版面」。",
+      "要做成明信片就把比例改成 3:2 橫式；要做成 IG 貼文改成 1:1。",
+      "若印章感不夠強，補一句「加重油墨不均與紙張吸墨暈開的效果」。"
+    ]
+  }
+];
+
+const listEl = document.getElementById("list");
+const chipsEl = document.getElementById("chips");
+const countEl = document.getElementById("count");
+const searchEl = document.getElementById("search");
+
+let activeCategory = "全部";
+
+function categories() {
+  return ["全部", ...Array.from(new Set(PROMPTS.map(p => p.category)))];
+}
+
+function matches(p, q) {
+  if (activeCategory !== "全部" && p.category !== activeCategory) return false;
+  if (!q) return true;
+  const hay = [p.title, p.summary, p.category, p.prompt, ...(p.tags || [])]
+    .join(" ").toLowerCase();
+  return hay.includes(q);
+}
+
+function renderChips() {
+  chipsEl.replaceChildren(...categories().map(c => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.type = "button";
+    b.textContent = c;
+    b.setAttribute("aria-pressed", String(c === activeCategory));
+    b.addEventListener("click", () => { activeCategory = c; renderChips(); render(); });
+    return b;
+  }));
+}
+
+function card(p) {
+  const el = document.createElement("article");
+  el.className = "card";
+
+  const h = document.createElement("h2");
+  h.textContent = p.title;
+  el.append(h);
+
+  const sub = document.createElement("p");
+  sub.className = "sub";
+  sub.append(document.createTextNode(p.summary));
+  if (p.source && p.source.url) {
+    sub.append(document.createTextNode(" — 來源："));
+    const a = document.createElement("a");
+    a.href = p.source.url;
+    a.textContent = p.source.label || p.source.url;
+    a.rel = "noopener noreferrer";
+    a.target = "_blank";
+    sub.append(a);
+  }
+  el.append(sub);
+
+  if (p.tags && p.tags.length) {
+    const tags = document.createElement("div");
+    tags.className = "tags";
+    p.tags.forEach(t => {
+      const s = document.createElement("span");
+      s.className = "tag";
+      s.textContent = "#" + t;
+      tags.append(s);
+    });
+    el.append(tags);
+  }
+
+  const pre = document.createElement("pre");
+  pre.className = "prompt";
+  pre.textContent = p.prompt;
+  el.append(pre);
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  const btn = document.createElement("button");
+  btn.className = "copy";
+  btn.type = "button";
+  btn.textContent = "複製咒語";
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(p.prompt);
+    } catch (e) {
+      const r = document.createRange();
+      r.selectNodeContents(pre);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      return;
+    }
+    btn.textContent = "已複製 ✓";
+    btn.classList.add("done");
+    setTimeout(() => { btn.textContent = "複製咒語"; btn.classList.remove("done"); }, 1600);
+  });
+  actions.append(btn);
+  el.append(actions);
+
+  if (p.notes && p.notes.length) {
+    const ul = document.createElement("ul");
+    ul.className = "notes";
+    p.notes.forEach(n => {
+      const li = document.createElement("li");
+      li.textContent = n;
+      ul.append(li);
+    });
+    el.append(ul);
+  }
+
+  return el;
+}
+
+function render() {
+  const q = searchEl.value.trim().toLowerCase();
+  const hits = PROMPTS.filter(p => matches(p, q));
+  countEl.textContent = hits.length + " / " + PROMPTS.length + " 則咒語";
+  if (!hits.length) {
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = "沒有符合的咒語。";
+    listEl.replaceChildren(p);
+    return;
+  }
+  listEl.replaceChildren(...hits.map(card));
+}
+
+searchEl.addEventListener("input", render);
+renderChips();
+render();
+</script>
+
+</body>
+</html>
