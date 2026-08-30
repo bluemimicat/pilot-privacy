@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>壽喜燒 すき焼き — 歷史沿革、關東關西差異與品嚐指南</title>
+<style>
+  :root {
+    --bg: #f5ebdc;
+    --ink: #1a1a1a;
+    --sub: #6b6b6b;
+    --gold: #c9a96e;
+    --kanto: #4a5f7a;
+    --kansai: #a5563c;
+    --card: rgba(255,255,255,0.55);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC",
+                 "Microsoft JhengHei", Roboto, sans-serif;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  h1 { font-size: 30px; margin-bottom: 4px; line-height: 1.3; }
+  h2 {
+    font-size: 21px; margin-top: 48px;
+    border-bottom: 1px solid var(--gold); padding-bottom: 6px;
+  }
+  h3 { font-size: 17px; margin-top: 30px; margin-bottom: 6px; }
+  .meta { color: var(--sub); font-size: 14px; }
+  .lead {
+    margin: 24px 0 8px; padding: 16px 20px;
+    background: rgba(201,169,110,0.15);
+    border-left: 4px solid var(--gold); border-radius: 4px;
+  }
+  ul, ol { padding-left: 24px; }
+  li { margin-bottom: 8px; }
+  a { color: var(--kanto); }
+  .jp { color: var(--sub); font-size: 0.92em; }
+
+  /* 年表 */
+  .timeline { list-style: none; padding-left: 0; margin: 24px 0; }
+  .timeline > li {
+    position: relative;
+    margin: 0 0 22px 100px;
+    padding-left: 18px;
+    border-left: 2px solid rgba(201,169,110,0.55);
+  }
+  .timeline > li::before {
+    content: attr(data-year);
+    position: absolute; left: -110px; top: 1px;
+    width: 92px; text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600; font-size: 13px; color: var(--kansai);
+  }
+  .timeline > li::after {
+    content: ""; position: absolute; left: -6px; top: 9px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); box-shadow: 0 0 0 3px var(--bg);
+  }
+  .tl-title { font-weight: 600; }
+
+  /* 表格 */
+  .table-wrap { overflow-x: auto; margin: 18px 0; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; background: var(--card); }
+  th, td { border: 1px solid rgba(201,169,110,0.6); padding: 10px 12px; text-align: left; vertical-align: top; }
+  thead th { background: rgba(201,169,110,0.28); font-size: 15px; }
+  th.kanto { color: var(--kanto); }
+  th.kansai { color: var(--kansai); }
+  tbody th { width: 24%; font-weight: 600; background: rgba(201,169,110,0.12); }
+
+  /* 卡片 */
+  .card {
+    background: var(--card); border: 1px solid rgba(201,169,110,0.55);
+    border-radius: 6px; padding: 14px 18px; margin: 16px 0;
+  }
+  .card h3 { margin-top: 0; }
+  .note { font-size: 14px; color: var(--sub); }
+  .tag {
+    display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px;
+    background: rgba(201,169,110,0.3); color: #6b5326; margin-left: 6px; vertical-align: 2px;
+  }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps > li { position: relative; padding-left: 38px; margin-bottom: 12px; }
+  .steps > li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 1px;
+    width: 26px; height: 26px; line-height: 26px; text-align: center;
+    border-radius: 50%; background: var(--gold); color: #fff;
+    font-size: 14px; font-weight: 600;
+  }
+  hr.sep { margin: 56px 0 40px; border: none; border-top: 2px dashed var(--gold); }
+  footer { margin-top: 56px; font-size: 14px; color: var(--sub); }
+  @media (max-width: 620px) {
+    .timeline > li { margin-left: 0; padding-left: 14px; }
+    .timeline > li::before {
+      position: static; display: block; width: auto;
+      text-align: left; margin-bottom: 2px;
+    }
+    .timeline > li::after { top: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>壽喜燒 <span class="jp">すき焼き</span><br>歷史沿革・關東關西差異・品嚐指南</h1>
+<p class="meta">整理於 2026-08-30</p>
+
+<p class="lead">
+壽喜燒不只是「甜甜鹹鹹的牛肉鍋」。它是日本一千二百年肉食禁忌被推翻的紀念碑，
+是明治「文明開化」最具體的一口食物，也是關東與關西兩種飲食性格最清楚的分水嶺——
+一邊用「煮」，一邊用「燒」。
+</p>
+
+<h2>一、時代背景：先有一千二百年的禁肉令</h2>
+
+<p>
+要理解壽喜燒，得先理解日本為什麼「不吃牛」。
+天武天皇於<strong>西元 675 年</strong>頒布詔令，禁食牛、馬、犬、猿、雞
+（限定於農耕期四月至九月）。理由是雙重的：佛教不殺生的戒律，
+加上牛馬是農耕與運輸的生產工具——吃掉一頭牛，等於吃掉一台耕耘機。
+此後歷代加碼，肉食在檯面上成為禁忌，長達一千二百年。
+</p>
+
+<h3>但人們其實一直在偷吃：藥食（薬食い）</h3>
+<ul>
+  <li><strong>「這是藥，不是肉」</strong>：冬天以「滋補養生」為名吃獸肉，稱為<span class="jp">薬食い</span>。</li>
+  <li><strong>用暗語掩護</strong>：山豬叫「牡丹」，鹿肉叫「紅葉（もみじ）」，馬肉叫「櫻」。
+      這些代稱至今仍活在菜單上——牡丹鍋、櫻肉刺身。</li>
+  <li><strong>彥根藩的特權</strong>：彥根藩因需製作軍用太鼓皮革而獲准宰牛，
+      並把味噌漬牛肉以「<span class="jp">反本丸</span>（養生藥）」的名義進獻幕府。
+      這正是今日「近江牛」的源頭之一。</li>
+</ul>
+
+<div class="card">
+  <h3>坊間傳說：一塊牛肉引發的暗殺？<span class="tag">俗說</span></h3>
+  <p class="note" style="margin:0">
+  水戶藩主德川齊昭極愛彥根送的味噌漬牛肉；相傳彥根藩主井伊直弼上任後停送，
+  齊昭因此懷恨，成為 1860 年櫻田門外之變的遠因之一。
+  這是流傳極廣的軼聞，史料上並無扎實根據，當成茶餘飯後的故事看即可——
+  但它確實說明了一件事：當年的牛肉，珍稀到足以編出這種故事。
+  </p>
+</div>
+
+<h2>二、名字的由來：「鋤燒」還是「剝身燒」？</h2>
+<p>兩種說法並存，各有依據：</p>
+<ul>
+  <li><strong>鋤燒說</strong>（主流）：農夫、獵人在野外把鳥獸肉放在<strong>鋤頭（すき）的鐵片</strong>上炙烤。
+      享和元年（1801）的料理書《料理早指南》確實記載了「鋤燒」，
+      內容是把用舊的鋤刃架在火上烤禽鳥或鯨肉——注意，<strong>最初完全與牛肉無關</strong>。</li>
+  <li><strong>剝身／すき身說</strong>：「すき身」意為薄削的肉片，
+      「薄切肉之燒物」直接就是這道菜的定義。</li>
+</ul>
+<p class="note">
+兩說都指向同一個關鍵字：<strong>燒</strong>。壽喜燒在分類學上是「燒物」，不是「鍋物」——
+這件事會在關西吃法裡變得非常重要。
+</p>
+
+<h2>三、歷史沿革年表</h2>
+
+<ul class="timeline">
+  <li data-year="675">
+    <span class="tl-title">天武天皇肉食禁止令</span><br>
+    佛教戒律＋保護耕牛。日本進入千年的檯面禁肉時代。
+  </li>
+  <li data-year="1801">
+    <span class="tl-title">《料理早指南》記載「鋤燒」</span><br>
+    以舊鋤刃炙烤禽鳥、鯨肉。名字先誕生，牛肉還沒登場。
+  </li>
+  <li data-year="1859">
+    <span class="tl-title">橫濱開港</span><br>
+    外國居留民要吃牛肉，日本被迫開始供應。轉折點的起點。
+  </li>
+  <li data-year="1862">
+    <span class="tl-title">橫濱「伊勢熊」牛鍋屋</span><br>
+    一般視為日本最早的牛鍋店之一。早期用<strong>味噌</strong>調味——
+    因為當時屠宰與熟成技術差，肉腥味重，得靠味噌壓味。
+  </li>
+  <li data-year="1868–73">
+    <span class="tl-title">關西名店陸續開業</span><br>
+    神戶月下亭、京都三嶋亭等相繼創業，發展出「先燒肉、直接撒糖」的關西流。
+  </li>
+  <li data-year="1872">
+    <span class="tl-title">明治天皇公開食用牛肉（1 月 24 日）</span><br>
+    天皇親自破戒，等同國家宣告肉食解禁。這是壽喜燒歷史上最關鍵的一天。
+  </li>
+  <li data-year="1871–72">
+    <span class="tl-title">假名垣魯文《安愚樂鍋》</span><br>
+    諷刺小說寫下名句：「<span class="jp">牛鍋食わねば開化不進奴</span>」——
+    不吃牛鍋的傢伙就是跟不上文明開化。牛鍋＝進步的身份象徵。
+  </li>
+  <li data-year="1923">
+    <span class="tl-title">關東大地震</span><br>
+    東京牛鍋店大量毀滅，關西業者與職人北上重建，
+    「すき焼き」這個名稱自此壓過關東原本的「牛鍋」，成為全國通稱。
+  </li>
+  <li data-year="1955–">
+    <span class="tl-title">高度成長期：家庭的「大日子料理」</span><br>
+    隨著所得提高與和牛普及，壽喜燒從料亭走進家庭，
+    成為過年、發薪日、慶祝時「今天吃壽喜燒！」的節慶感食物。
+  </li>
+</ul>
+
+<h2>四、關東 vs 關西：一個用煮，一個用燒</h2>
+
+<p>
+這是全篇最實用的一段。兩者的差異不是口味微調，而是<strong>烹調原理不同</strong>：
+關東是「醬汁先做好，食材下去煮」；關西是「熱鍋先燒肉，調味料直接下鍋」。
+</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>項目</th><th class="kanto">關東風（牛鍋系）</th><th class="kansai">關西風（鋤燒系）</th></tr>
+  </thead>
+  <tbody>
+    <tr><th>核心動作</th><td>煮（に る）</td><td>燒（や く）</td></tr>
+    <tr><th>調味方式</th>
+        <td>事先調好「<strong>割下</strong>」（醬油＋味醂＋酒＋糖＋高湯），倒入鍋中</td>
+        <td><strong>不用割下</strong>。牛脂潤鍋 → 肉下鍋 → 直接撒砂糖 → 淋醬油、酒</td></tr>
+    <tr><th>下鍋順序</th>
+        <td>肉與蔬菜大致一起煮，熟了就吃</td>
+        <td>先燒「第一片肉」單獨享用，之後才依序加蔬菜</td></tr>
+    <tr><th>湯汁量</th>
+        <td>多，接近火鍋，可以「湯汁淋飯」</td>
+        <td>少，靠蔬菜出水與酒調整；過鹹就加酒或水</td></tr>
+    <tr><th>味道走向</th>
+        <td>均勻、偏柔和、帶高湯的鮮味</td>
+        <td>濃烈、糖與醬油直擊肉面，焦香明顯</td></tr>
+    <tr><th>肉的厚度</th>
+        <td>偏薄切</td>
+        <td>略厚（約 2–3mm），撐得住直火焦香</td></tr>
+    <tr><th>蔥</th><td>長蔥（白蔥）切段</td><td>九条蔥為主</td></tr>
+    <tr><th>糖</th><td>已溶於割下中</td><td>常用<strong>粗粒糖（ザラメ）</strong>，溶得慢、餘韻厚</td></tr>
+    <tr><th>收尾（しめ）</th><td>烏龍麵、麻糬、白飯</td><td>白飯配蛋汁，或烏龍麵吸乾醬汁</td></tr>
+    <tr><th>名稱源流</th><td>牛鍋（ぎゅうなべ）</td><td>すき焼き</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p class="note">
+補充一個語言上的差異：關西人說「肉」，預設是<strong>牛肉</strong>；關東傳統上「肉」可能指豬肉。
+所以關西的馬鈴薯燉肉（肉じゃが）是牛肉版，關東常見豬肉版——同一個邏輯。
+現代的店家與家庭當然早已混用，上表描述的是各自的「本格作法」。
+</p>
+
+<h2>五、趣聞</h2>
+
+<div class="card">
+  <h3>1. 那首叫〈Sukiyaki〉的名曲，歌詞跟壽喜燒毫無關係</h3>
+  <p style="margin-bottom:0">
+  坂本九 1961 年的〈上を向いて歩こう〉（抬頭向前走），1963 年在歐美發行時被改名為
+  <strong>〈Sukiyaki〉</strong>，並在該年 6 月拿下告示牌百大單曲榜<strong>冠軍三週</strong>——
+  至今仍是唯一登頂該榜的日語歌曲。改名者是英國唱片公司主管，
+  理由單純是「這是西方人唯一叫得出來的日文詞」。
+  當時就有評論吐槽：這等於把〈Moon River〉拿到日本發行，然後改名叫「燉牛肉」。
+  歌詞其實是關於仰頭忍住眼淚的孤獨感。
+  </p>
+</div>
+
+<div class="card">
+  <h3>2. 天皇吃了牛肉，有人衝進皇居抗議</h3>
+  <p style="margin-bottom:0">
+  1872 年明治天皇公開食用牛肉後不到一個月，一群御嶽行者闖入皇居，
+  主張「肉食汙穢了神國」，最後遭衛兵射殺數人。
+  今天輕鬆點來吃的一鍋牛肉，在當年是撼動信仰的國家級事件。
+  </p>
+</div>
+
+<div class="card">
+  <h3>3. 最早的牛鍋是味噌味的</h3>
+  <p style="margin-bottom:0">
+  明治初期牛肉腥羶、肉質也差，店家用重味噌壓味，且多是「一人一小鍋」的塊狀肉。
+  後來畜產與熟成技術進步，肉本身好吃了，調味才轉向醬油＋砂糖的甜鹹路線。
+  換句話說：<strong>壽喜燒的甜，是肉變好吃之後才出現的自信。</strong>
+  </p>
+</div>
+
+<div class="card">
+  <h3>4. 東京人今天說「壽喜燒」，其實是地震震出來的</h3>
+  <p style="margin-bottom:0">
+  1923 年關東大地震後，東京的牛鍋店大量消失，關西業者填補了空缺，
+  「すき焼き」之名順勢覆蓋全國。名稱統一了，作法卻沒統一——這就是今天差異的來源。
+  </p>
+</div>
+
+<h2>六、豆知識</h2>
+
+<h3>沾生蛋，到底為什麼？</h3>
+<ul>
+  <li><strong>降溫</strong>：剛起鍋的肉極燙，蛋液瞬間降到入口溫度，不燙嘴。</li>
+  <li><strong>調和味道</strong>：壽喜燒偏甜鹹濃厚，蛋黃的脂質把稜角包起來，變得圓潤。</li>
+  <li><strong>潤滑與掛汁</strong>：蛋液形成薄膜，讓肉更滑順。</li>
+  <li><strong>歷史因素</strong>：明治時期雞蛋是高級品，配生蛋本身就是奢侈的表演。</li>
+  <li><strong>安全性</strong>：日本能普遍生食雞蛋，是因為對沙門氏桿菌的洗選、冷藏與賞味期限管理極嚴。
+      在其他國家如法炮製前，請確認雞蛋標示可生食。</li>
+</ul>
+<p class="note">不吃生蛋的替代：白蘿蔔泥、山藥泥同樣能降溫解膩。</p>
+
+<h3>蒟蒻絲會讓肉變硬？——多半是迷思</h3>
+<p>
+傳統說法是蒟蒻（白瀧）含的鈣質會讓肉變硬，所以要放在鍋子的對角。
+但近年的實測與蒟蒻業界的驗證顯示，<strong>兩者相鄰造成的硬化差異並不顯著</strong>。
+肉變硬真正的元凶幾乎都是<strong>煮太久</strong>——蛋白質過度收縮擠出水分。
+不過「分開放」已經是行之有年的儀式感，照做也無妨。
+</p>
+
+<h3>其他小知識</h3>
+<ul>
+  <li><strong>為什麼用淺的鑄鐵鍋</strong>：南部鐵器類的厚鐵鍋蓄熱好，肉下鍋溫度不會驟降；
+      鍋淺，才「燒」得起來而不是「煮」。</li>
+  <li><strong>牛脂不是配角</strong>：用牛脂潤鍋不只防沾，是第一層香氣的來源。</li>
+  <li><strong>豆腐要用烤豆腐（焼き豆腐）</strong>：表面烤過，久煮不散，也更能吸味。</li>
+  <li><strong>春菊最後放</strong>：久煮會苦、香氣也跑掉，下鍋十幾秒就該吃。</li>
+  <li><strong>ザラメ（粗粒糖）的道理</strong>：溶解慢，甜味層次比細砂糖立體，是關西老店的常態。</li>
+  <li><strong>日本三大和牛</strong>常見說法為松阪牛、神戶牛、近江牛（也有版本列米澤牛）。
+      其中近江牛正是前述彥根藩「藥食」傳統的直系後裔。</li>
+  <li><strong>10 月 15 日是「壽喜燒通之日」</strong>：源自飲食作家向笠千惠子《すき焼き通》一書的出版日。</li>
+  <li><strong>老店的規矩</strong>：京都三嶋亭、東京今半這類名店，通常由服務人員（仲居）在桌邊掌鍋，
+      客人不必動手——第一片肉何時起鍋，是專業判斷。</li>
+</ul>
+
+<h2>七、怎麼吃：兩種流派的實際步驟</h2>
+
+<h3 style="color:var(--kansai)">關西風（燒）</h3>
+<ol class="steps">
+  <li>鐵鍋大火燒熱，放入牛脂融開，均勻抹過鍋面，直到微微冒煙。</li>
+  <li>放入<strong>第一片好肉</strong>攤平，不要疊。</li>
+  <li>直接在肉上<strong>撒砂糖</strong>（有粗粒糖更好），接著淋醬油與酒。</li>
+  <li>肉一變色就翻面，數秒後立刻夾起——這片肉單獨吃，或沾蛋配白飯。</li>
+  <li>接著下蔥、烤豆腐、香菇、蒟蒻絲，與肉交替進行；蔬菜出水後味道會轉淡，再補糖與醬油。</li>
+  <li>味道太濃就加酒或少量水（<strong>關西不用高湯稀釋</strong>），太淡就補醬油。</li>
+  <li>收尾：白飯拌剩下的醬汁與蛋，或下烏龍麵吸乾湯汁。</li>
+</ol>
+
+<h3 style="color:var(--kanto)">關東風（煮）</h3>
+<ol class="steps">
+  <li>鍋中放牛脂或少許割下加熱，可先把蔥段煎出焦香再開始（進階但值得）。</li>
+  <li>倒入<strong>割下</strong>。家用比例參考：醬油 100ml、味醂 100ml、酒 50ml、砂糖 3 大匙、高湯 100ml，煮滾備用。</li>
+  <li>肉片攤開下鍋，<strong>不要疊、不要久煮</strong>，變色即可享用。</li>
+  <li>依耐煮程度依序放入蔬菜、豆腐、蒟蒻絲，熟一樣吃一樣。</li>
+  <li>湯汁變濃變鹹時，補割下或高湯調整。</li>
+  <li>收尾：烏龍麵、麻糬，或白飯淋湯汁。</li>
+</ol>
+
+<h2>八、品嚐的要點</h2>
+<ul>
+  <li><strong>第一片肉先不沾蛋</strong>：單吃，感受糖與醬油在肉面焦化後的香氣，
+      這是壽喜燒與涮涮鍋最大的不同。第二片起再沾蛋。</li>
+  <li><strong>肉不要煮</strong>：這是最常見的失敗。變色即起鍋，
+      過了大約 65–70℃ 蛋白質急遽收縮，好肉也會變柴。</li>
+  <li><strong>一次不要下太多肉</strong>：鍋溫掉下來就從「燒」變成「煮」，風味整個換掉。</li>
+  <li><strong>蛋要新鮮、別冰太冷</strong>：太冰的蛋液會把肉降溫過頭，香氣關掉。</li>
+  <li><strong>味道會隨時間變化</strong>：蔬菜出水、醬汁濃縮，中後段的滋味最複雜——
+      很多人認為「最後那幾口才是精華」，記得留點肚子。</li>
+  <li><strong>白飯是必要的</strong>：甜鹹濃厚的醬汁需要澱粉承接，不是配角是結構。</li>
+  <li><strong>飲品</strong>：日本酒選偏辛口的純米，能把甜膩洗掉；
+      紅酒意外合拍（甜鹹醬汁需要有份量的酒體）；不喝酒的話，煎茶或麥茶都比甜飲料合適。</li>
+</ul>
+
+<div class="card">
+  <h3>順帶一提：台灣的壽喜燒</h3>
+  <p style="margin-bottom:0">
+  台灣常見的壽喜燒多屬<strong>關東風的延伸</strong>——湯汁多、偏鍋物型態，
+  且經常結合吃到飽形式，沾醬也常換成沙茶。這不是「錯的壽喜燒」，
+  而是在地化的結果；但如果想體驗最初的那個「燒」字，
+  下次可以試著用厚鐵鍋、少湯汁、先燒一片肉撒糖——味道差異會非常明顯。
+  </p>
+</div>
+
+<hr class="sep">
+
+<h2>名詞小辭典</h2>
+<ul>
+  <li><strong>割下（わりした）</strong>：預先調好的壽喜燒醬汁，關東流的核心。</li>
+  <li><strong>牛鍋（ぎゅうなべ）</strong>：關東對這道菜的舊稱，明治文明開化的代表食物。</li>
+  <li><strong>薬食い（くすりぐい）</strong>：禁肉時代以「進補」為名吃獸肉的做法。</li>
+  <li><strong>焼き豆腐（やきどうふ）</strong>：表面烤過的木棉豆腐，久煮不散。</li>
+  <li><strong>白滝（しらたき）</strong>：細蒟蒻絲。下鍋前汆燙可去鹼味。</li>
+  <li><strong>ザラメ</strong>：粗粒砂糖，關西流常用。</li>
+  <li><strong>しめ</strong>：鍋物的收尾主食（烏龍麵、白飯、麻糬）。</li>
+</ul>
+
+<footer>
+  <p>
+  本文為飲食文化整理。年代與事件以通行的日本飲食史記述為準；
+  文中標註「俗說」者為流傳廣泛但缺乏確證的軼聞，閱讀時請自行斟酌。
+  </p>
+</footer>
+
+</body>
+</html>
